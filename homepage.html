@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mental Health Support Platform</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+  <div class="logo">THE 🧠 Mental Health Support Platform</div>
+  <nav>
+    <ul>
+      <li><a href="homepage.html">Home</a></li>
+      <li><a href="#">Mood Check</a></li>
+      <li><a href="#">Policy</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#">Settings ⚙️</a></li>
+    </ul>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Welcome Pablo!</h1>
+  <div class="search-box">
+    <input type="text" placeholder="Search forms & templates">
+  </div>
+  <div class="tags">
+    <span>Request forms</span>
+    <span>Lost life</span>
+    <span>Mental health</span>
+  </div>
+</section>
+
+<section class="quick-links">
+  <a href="stories.html" class="link-item">Therapy Session</a>
+  <a href="cart.html" class="link-item">Payment</a>
+  <a href="book-session.html" class="link-item">Book Session</a>
+  <a href="bubble.html" class="link-item">Games</a>
+  <a href="products.html" class="link-item">Toys</a>
+  <a href="Key Insights.html" class="link-item">Bad Habits</a>
+</section>
+
+<section class="content">
+
+  <div class="documents">
+    <h2>REPORTS</h2>
+    <input type="text" placeholder="Search reports & due">
+
+    <div class="doc-grid">
+      <a href="requested.html" class="doc-item">Requested</a>
+      <a href="music.html" class="doc-item">Music</a>
+      <a href="events.html" class="doc-item">Events</a>
+      <a href="emergency.html" class="doc-item">Emergency</a>
+      <a href="dashboard.html" class="doc-item">Dashboard</a>
+      <a href="quotes.html" class="doc-item">Quotes</a>
+      <a href="personal-note.html" class="doc-item">Personal Note</a>
+      <a href="sleep-sound.html" class="doc-item">Sleep Sounds</a>
+    </div>
+  </div>
+
+  <!-- FULL MONTH CALENDAR -->
+  <div class="calendar">
+    <h2 id="monthYear"></h2>
+    <div id="calendarGrid"></div>
+  </div>
+
+</section>
+
+<script>
+  const calendarGrid = document.getElementById("calendarGrid");
+  const monthYear = document.getElementById("monthYear");
+
+  const today = new Date();
+  let year = today.getFullYear();
+  let month = today.getMonth();
+
+  const months = [
+    "January","February","March","April","May","June",
+    "July","August","September","October","November","December"
+  ];
+
+  function renderCalendar() {
+    monthYear.innerText = months[month] + " " + year;
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const totalDays = new Date(year, month + 1, 0).getDate();
+
+    let html = "<table width='100%' border='1' cellpadding='6' cellspacing='0'>";
+    html += "<tr>";
+    ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].forEach(d => {
+      html += "<th>" + d + "</th>";
+    });
+    html += "</tr><tr>";
+
+    for (let i = 0; i < firstDay; i++) {
+      html += "<td></td>";
+    }
+
+    for (let day = 1; day <= totalDays; day++) {
+      if ((firstDay + day - 1) % 7 === 0 && day !== 1) {
+        html += "</tr><tr>";
+      }
+
+      if (
+        day === today.getDate() &&
+        month === today.getMonth() &&
+        year === today.getFullYear()
+      ) {
+        html += "<td><b>" + day + "</b></td>";
+      } else {
+        html += "<td>" + day + "</td>";
+      }
+    }
+
+    html += "</tr></table>";
+    calendarGrid.innerHTML = html;
+  }
+
+  renderCalendar();
+</script>
+
+</body>
+</html>

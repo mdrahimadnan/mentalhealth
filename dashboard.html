@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Dashboard</title>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #f5f7fa;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .dashboard {
+      background: white;
+      padding: 30px;
+      width: 400px;
+      border-radius: 15px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h1 {
+      color: #2e7d32;
+      margin-bottom: 20px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+    }
+
+    .card {
+      background: #7bb661;
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+    }
+
+    .card h2 {
+      margin: 0;
+      font-size: 28px;
+    }
+
+    .card p {
+      margin-top: 5px;
+      font-size: 13px;
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 20px;
+      background: #2e7d32;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1b5e20;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="dashboard">
+    <h1>📊 Dashboard</h1>
+
+    <div class="cards">
+      <div class="card">
+        <h2 id="sessions">0</h2>
+        <p>Therapy Sessions</p>
+      </div>
+
+      <div class="card">
+        <h2 id="notes">0</h2>
+        <p>Personal Notes</p>
+      </div>
+
+      <div class="card">
+        <h2 id="sounds">0</h2>
+        <p>Sleep Sounds Used</p>
+      </div>
+
+      <div class="card">
+        <h2 id="quotes">0</h2>
+        <p>Quotes Viewed</p>
+      </div>
+    </div>
+
+    <button onclick="refreshData()">Refresh Data</button>
+  </div>
+
+  <script>
+    function refreshData() {
+      document.getElementById("sessions").innerText =
+        Math.floor(Math.random() * 10) + 1;
+
+      document.getElementById("notes").innerText =
+        Math.floor(Math.random() * 20) + 1;
+
+      document.getElementById("sounds").innerText =
+        Math.floor(Math.random() * 15) + 1;
+
+      document.getElementById("quotes").innerText =
+        Math.floor(Math.random() * 25) + 1;
+    }
+
+    // Load initial data
+    refreshData();
+  </script>
+
+</body>
+</html>

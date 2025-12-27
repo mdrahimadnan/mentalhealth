@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sleep Sound</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to bottom, #0f2027, #203a43, #2c5364);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+      color: white;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255,255,255,0.12);
+      padding: 40px;
+      border-radius: 20px;
+      width: 320px;
+      box-shadow: 0 0 25px rgba(0,0,0,0.6);
+    }
+
+    h1 {
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    p {
+      font-size: 14px;
+      opacity: 0.8;
+    }
+
+    .buttons button {
+      margin: 10px;
+      padding: 12px 22px;
+      font-size: 15px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      background: #4fc3f7;
+      color: #000;
+    }
+
+    .buttons button:hover {
+      background: #81d4fa;
+    }
+
+    .stop {
+      margin-top: 20px;
+      padding: 12px 30px;
+      background: #ef5350;
+      border: none;
+      border-radius: 20px;
+      font-size: 15px;
+      cursor: pointer;
+      color: white;
+    }
+
+    .status {
+      margin-top: 15px;
+      font-size: 13px;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>🌙 Sleep Sound</h1>
+    <p>Choose a sound and relax your mind</p>
+
+    <div class="buttons">
+      <button onclick="playSound('rain')">🌧 Rain</button>
+      <button onclick="playSound('forest')">🌲 Forest</button>
+      <button onclick="playSound('waves')">🌊 Waves</button>
+    </div>
+
+    <button class="stop" onclick="stopSound()">⏸ Stop Sound</button>
+
+    <div class="status" id="status">No sound playing</div>
+  </div>
+
+  <script>
+    let audio = null;
+
+    function playSound(type) {
+      if (audio) {
+        audio.pause();
+      }
+
+      audio = new Audio(type + ".mp3");
+      audio.loop = true;
+      audio.play();
+
+      document.getElementById("status").innerText =
+        "Playing: " + type.charAt(0).toUpperCase() + type.slice(1);
+    }
+
+    function stopSound() {
+      if (audio) {
+        audio.pause();
+        audio.currentTime = 0;
+        document.getElementById("status").innerText = "No sound playing";
+      }
+    }
+  </script>
+
+</body>
+</html>

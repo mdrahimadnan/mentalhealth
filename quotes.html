@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Quotes</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to right, #7bb661, #a5d6a7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .quote-box {
+      background: white;
+      padding: 30px;
+      width: 360px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #2e7d32;
+      margin-bottom: 20px;
+    }
+
+    .quote {
+      font-size: 18px;
+      font-style: italic;
+      color: #333;
+      margin-bottom: 25px;
+    }
+
+    button {
+      padding: 10px 25px;
+      border: none;
+      border-radius: 20px;
+      background: #7bb661;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #66bb6a;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="quote-box">
+    <h1>💬 Daily Quote</h1>
+    <div class="quote" id="quote">
+      Click the button to get inspired 🌱
+    </div>
+    <button onclick="newQuote()">New Quote</button>
+  </div>
+
+  <script>
+    const quotes = [
+      "Every day is a second chance.",
+      "Your mind is your power.",
+      "Small steps lead to big changes.",
+      "You are stronger than you think.",
+      "Peace begins with a smile.",
+      "Healing takes time, and that’s okay.",
+      "Focus on progress, not perfection."
+    ];
+
+    function newQuote() {
+      const randomIndex = Math.floor(Math.random() * quotes.length);
+      document.getElementById("quote").innerText = quotes[randomIndex];
+    }
+  </script>
+
+</body>
+</html>

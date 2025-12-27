@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Music</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(to right, #7bb661, #a5d6a7);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .music-box {
+      background: white;
+      padding: 30px;
+      width: 360px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #2e7d32;
+      margin-bottom: 15px;
+    }
+
+    button {
+      margin: 8px;
+      padding: 10px 22px;
+      border: none;
+      border-radius: 20px;
+      background: #7bb661;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #66bb6a;
+    }
+
+    .stop {
+      background: #ef5350;
+    }
+
+    .status {
+      margin-top: 15px;
+      font-size: 13px;
+      color: #444;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="music-box">
+    <h1>🎵 Relaxing Music</h1>
+    <p>Select a track and unwind</p>
+
+    <!-- Audio files -->
+    <audio id="track1" src="music1.mp3" loop></audio>
+    <audio id="track2" src="music2.mp3" loop></audio>
+    <audio id="track3" src="music3.mp3" loop></audio>
+
+    <div>
+      <button onclick="playTrack('track1')">🎼 Track 1</button>
+      <button onclick="playTrack('track2')">🎶 Track 2</button>
+      <button onclick="playTrack('track3')">🎧 Track 3</button>
+    </div>
+
+    <button class="stop" onclick="stopMusic()">⏸ Stop</button>
+
+    <div class="status" id="status">No music playing</div>
+  </div>
+
+  <script>
+    let current = null;
+
+    function playTrack(id) {
+      if (current) {
+        current.pause();
+        current.currentTime = 0;
+      }
+
+      current = document.getElementById(id);
+      current.play();
+
+      document.getElementById("status").innerText =
+        "Playing: " + id.toUpperCase();
+    }
+
+    function stopMusic() {
+      if (current) {
+        current.pause();
+        current.currentTime = 0;
+        document.getElementById("status").innerText = "No music playing";
+      }
+    }
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Personal Note</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #f5f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .note-box {
+      background: white;
+      padding: 30px;
+      width: 350px;
+      border-radius: 15px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h1 {
+      color: #7bb661;
+      margin-bottom: 15px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 120px;
+      padding: 10px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      resize: none;
+      font-size: 14px;
+    }
+
+    button {
+      margin-top: 15px;
+      padding: 10px 25px;
+      border: none;
+      border-radius: 20px;
+      background: #7bb661;
+      color: white;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #66bb6a;
+    }
+
+    .status {
+      margin-top: 10px;
+      font-size: 13px;
+      color: gray;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="note-box">
+    <h1>📝 Personal Note</h1>
+
+    <textarea id="note" placeholder="Write your personal note here..."></textarea>
+
+    <button onclick="saveNote()">Save Note</button>
+
+    <div class="status" id="status"></div>
+  </div>
+
+  <script>
+    const textarea = document.getElementById("note");
+    const status = document.getElementById("status");
+
+    // Load saved note
+    textarea.value = localStorage.getItem("personalNote") || "";
+
+    function saveNote() {
+      localStorage.setItem("personalNote", textarea.value);
+      status.innerText = "Note saved successfully ✔️";
+    }
+  </script>
+
+</body>
+</html>
